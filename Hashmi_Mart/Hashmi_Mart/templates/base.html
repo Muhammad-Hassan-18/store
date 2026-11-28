@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103e30"><title>{% block title %}Hashmi Mart{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header"><div class="nav-wrap">
+  <a href="/" class="brand"><span class="brand-mark">H</span><span>Hashmi<span class="brand-accent">Mart.</span><small>EVERYDAY MARKETPLACE</small></span></a>
+  <nav class="nav-links"><a href="/" class="{{ 'current' if path == '/' else '' }}">Shop</a>{% if user %}<a href="/cart" class="{{ 'current' if path == '/cart' else '' }}">Cart</a><a href="/orders" class="{{ 'current' if path == '/orders' else '' }}">My orders</a>{% if user.role == 'admin' %}<a href="/admin" class="{{ 'current' if path == '/admin' else '' }}">Admin</a>{% endif %}<form method="post" action="/logout" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn header-button">Sign out</button></form>{% else %}<a href="/login">Sign in</a><a href="/register" class="btn header-button">Create account</a>{% endif %}</nav>
+</div></header>
+{% if demo %}<div class="demo-banner">University demonstration · No real card charges in simulated payment mode.</div>{% endif %}
+<main class="container">{% if notice %}<div class="alert" role="status">{{ notice }}</div>{% endif %}{% block content %}{% endblock %}</main>
+<footer class="site-footer"><div><strong>Hashmi Mart.</strong><span>Fresh groceries. Fashion. Footwear. Home essentials.</span></div><span>Python · DSA · PKR</span></footer>
+</body></html>
