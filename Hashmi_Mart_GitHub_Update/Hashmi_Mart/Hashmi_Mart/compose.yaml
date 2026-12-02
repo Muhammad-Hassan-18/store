@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: hashmimart
+      POSTGRES_USER: hashmi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hashmi -d hashmimart"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      PORT: "8000"
+      DATABASE_URL: postgresql://hashmi:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/hashmimart
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      DEMO_MODE: ${DEMO_MODE:-1}
+      SECURE_COOKIE: "0"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  postgres_data:

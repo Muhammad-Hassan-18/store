@@ -1,0 +1,19 @@
+Containerization update verification
+
+test_auth_otp_and_authorization (test_store.StoreTest.test_auth_otp_and_authorization) ... ok
+test_cod_checkout_idempotency_and_fulfillment (test_store.StoreTest.test_cod_checkout_idempotency_and_fulfillment) ... ok
+test_concurrent_checkout_no_overselling (test_store.StoreTest.test_concurrent_checkout_no_overselling) ... ok
+test_demo_card_decline_then_success_cancel (test_store.StoreTest.test_demo_card_decline_then_success_cancel) ... ok
+test_hosted_webhook_signature_and_idempotency (test_store.StoreTest.test_hosted_webhook_signature_and_idempotency) ... ok
+test_insufficient_stock_rolls_back_entire_order (test_store.StoreTest.test_insufficient_stock_rolls_back_entire_order) ... ok
+test_price_change_and_admin_crud (test_store.StoreTest.test_price_change_and_admin_crud) ... ok
+test_storefront_catalog_and_dsa (test_store.StoreTest.test_storefront_catalog_and_dsa) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.767s
+
+OK
+
+Shell syntax and YAML/Python parsing: passed.
+Docker build/Compose runtime/PostgreSQL tests/GitHub Actions: not executed here (Docker and PostgreSQL unavailable).
+GitHub write: denied (403).
